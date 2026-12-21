@@ -307,7 +307,9 @@ Quick workflow:
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
    and [AGENTS.md](AGENTS.md).
-2. Fork the repository and create a focused branch.
+2. Fork the repository and create a focused branch. Forking and modifying the
+   code solely to prepare and test a pull request is allowed under LICENSE
+   Section 1; redistribution or reuse in another project is not.
 3. Make the change, add or update tests, and run the checks above.
 4. Open a pull request using the repository PR template. Describe what
    changed, how you tested it, and any limits that remain.
@@ -358,8 +360,9 @@ process: [docs/RELEASE.md](docs/RELEASE.md).
 ## License and third-party code
 
 Vaulty is source-available under the custom Vaulty Source-Available License
-1.0; see [LICENSE](LICENSE). You may view the code and contribute, but you may
-not copy, modify, redistribute, or reuse it in another project. This is **not**
-an OSI-approved open-source license. Vendored `vendor/ctap-hid-fido2` remains
-MIT-licensed (see [THIRD_PARTY.md](THIRD_PARTY.md)); other dependencies retain
-their own licenses.
+1.0; see [LICENSE](LICENSE). You may view the code and contribute, and you may
+fork and modify it solely to prepare and test a contribution under LICENSE
+Section 1. You may not copy, redistribute, or reuse it in another project.
+This is **not** an OSI-approved open-source license. Vendored
+`vendor/ctap-hid-fido2` remains MIT-licensed (see [THIRD_PARTY.md](THIRD_PARTY.md));
+other dependencies retain their own licenses.

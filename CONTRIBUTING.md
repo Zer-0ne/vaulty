@@ -130,6 +130,8 @@ Maintainers: see [docs/RELEASE.md](docs/RELEASE.md). Releases are cut from tags
 
 Vaulty is source-available under the custom Vaulty Source-Available License
 1.0 (see [LICENSE](LICENSE)); it is not OSI open source and reuse in other
-projects is not permitted. By submitting a contribution, you grant the project
-the contribution license described in Section 2 of that file and confirm you
-have the right to do so.
+projects is not permitted. Forking, cloning, and modifying the code solely to
+prepare and test a contribution or pull request is allowed under LICENSE
+Section 1. By submitting a contribution, you grant the project the contribution
+license described in Section 2 of that file and confirm you have the right to
+do so.

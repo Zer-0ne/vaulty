@@ -3,13 +3,18 @@ Vaulty Source-Available License 1.0
 Copyright (c) 2026 Vaulty contributors. All rights reserved.
 
 This repository is source-available, not open source. No permission is granted
-to use Vaulty's code for your own project, product, or derivative work. You may
-view the code and contribute to this project under the terms below.
+to use Vaulty's code for your own project, product, or derivative work, except
+as expressly permitted in Section 1. You may view the code and contribute to
+this project under the terms below.
 
 1. Viewing and contributing
-   You may view the source code in this repository, clone it, and build or run
-   an unmodified local copy solely to evaluate the project or to prepare and
-   test a contribution to this project. You may submit contributions (for
+   You may view the source code in this repository, clone it, fork it, and
+   build or run a local copy solely to evaluate the project or to prepare and
+   test a contribution to this project. You may modify the source code and
+   create derivative works solely as needed to prepare and test a contribution
+   to this project, and you may submit that contribution (for example a pull
+   request or patch) to the project. You may not distribute, publish, or use
+   that modified copy for any other purpose. You may submit contributions (for
    example pull requests or patches) to the project.
 
 2. Contributions
@@ -26,7 +31,7 @@ view the code and contribute to this project under the terms below.
    a. copy, reproduce, publish, or distribute the source code, compiled
       binaries, or any substantial portion of them;
    b. modify, adapt, translate, or create derivative works based on the source
-      code;
+      code, except as expressly permitted in Section 1;
    c. use the source code or any part of it in another product, service, or
       project (including as a library, template, or starting point);
    d. sell, sublicense, rent, lease, or otherwise commercially exploit the

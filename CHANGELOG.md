@@ -4,6 +4,15 @@ All notable changes to Vaulty are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 semantic versions.
 
+## [0.2.1] - 2026-12-21
+
+### Fixed
+
+- In-app update download failed on archives larger than ureq's 10 MB default
+  body limit. Downloads now allow up to 256 MB.
+- Update download user agent now reports the actual package version.
+- Release binaries are stripped, reducing Linux/Windows/macOS archive sizes.
+
 ## [0.2.0] - 2026-12-21
 
 ### Added

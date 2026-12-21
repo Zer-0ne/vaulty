@@ -145,7 +145,7 @@ fn fetch_bytes(url: &str) -> Result<Vec<u8>, VaultError> {
     let agent: ureq::Agent = config.into();
     let mut response = agent
         .get(url)
-        .header("User-Agent", "Vaulty/0.1.0")
+        .header("User-Agent", concat!("Vaulty/", env!("CARGO_PKG_VERSION")))
         .call()
         .map_err(|e| VaultError::Network(format!("update download failed: {e}")))?;
     let status = response.status().as_u16();
@@ -154,8 +154,11 @@ fn fetch_bytes(url: &str) -> Result<Vec<u8>, VaultError> {
             "update download returned HTTP {status}"
         )));
     }
+    // ureq's default body limit is 10 MB; release archives can be larger.
     response
         .body_mut()
+        .with_config()
+        .limit(256 * 1024 * 1024)
         .read_to_vec()
         .map_err(|e| VaultError::Network(format!("could not read update download: {e}")))
 }

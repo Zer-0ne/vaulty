@@ -1,6 +1,6 @@
 [package]
 name = "vaulty"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.85"
 license-file = "LICENSE"
@@ -68,3 +68,6 @@ zeroize = { version = "1", features = ["derive"] }
 
 [patch.crates-io]
 ctap-hid-fido2 = { path = "vendor/ctap-hid-fido2" }
+
+[profile.release]
+strip = true

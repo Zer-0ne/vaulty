@@ -11,7 +11,7 @@ from a lightweight native app.
 
 ![Vaulty GUI](docs/screenshot.png)
 
-> Status: early release (`0.2.0`). Keep an independent backup of critical
+> Status: early release (`0.2.1`). Keep an independent backup of critical
 > credentials. See [SECURITY.md](SECURITY.md) for the threat model and known
 > limits.
 
@@ -188,7 +188,7 @@ Build the installer with Inno Setup 6:
 
 ```powershell
 iscc packaging\windows\vaulty.iss
-# output: target\release\installer\Vaulty-0.2.0-setup.exe
+# output: target\release\installer\Vaulty-0.2.1-setup.exe
 ```
 
 See [packaging/windows/README.md](packaging/windows/README.md) for signing
@@ -305,7 +305,7 @@ a GitHub Release with:
 
 - `vaulty-linux-x86_64.tar.gz`
 - `vaulty-windows-x86_64.zip`
-- `Vaulty-0.2.0-setup.exe` (from Inno Setup)
+- `Vaulty-0.2.1-setup.exe` (from Inno Setup)
 - `vaulty-macos-<arch>.tar.gz` (`Vaulty.app` bundle)
 - `SHA256SUMS.txt` (and `SHA256SUMS.txt.asc` when GPG signing is configured)
 
@@ -330,7 +330,7 @@ process: [docs/RELEASE.md](docs/RELEASE.md).
 - Mobile OS keychain/biometric unlock, WebAuthn/Duo 2FA, QR import, and real
   device testing. Android debug APK is built locally; release APK needs a
   keystore.
-- In-app update from 0.2.0 to a newer release: check works, install path has
+- In-app update from 0.2.1 to a newer release: check works, install path has
   not been exercised live yet.
 - Legacy Duo Web (pre-OIDC) 2FA.
 - Third-party security audit and reproducible-build verification.

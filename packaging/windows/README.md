@@ -27,7 +27,7 @@ Microsoft C++ Build Tools (MSVC) + Rust stable.
    iscc packaging\windows\vaulty.iss
    ```
 
-   Output: `target\release\installer\Vaulty-0.2.0-setup.exe`.
+   Output: `target\release\installer\Vaulty-0.2.1-setup.exe`.
 
 The installer is per-user by default (`PrivilegesRequired=lowest`), installs
 both binaries, Start Menu shortcuts, and an optional desktop shortcut. It does

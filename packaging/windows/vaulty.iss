@@ -1,9 +1,9 @@
 ; Inno Setup script for Vaulty (Windows installer).
 ; Build after `cargo build --release` on Windows with Inno Setup 6 (iscc.exe).
-; Output: target\release\installer\Vaulty-0.2.0-setup.exe
+; Output: target\release\installer\Vaulty-0.2.1-setup.exe
 
 #define MyAppName "Vaulty"
-#define MyAppVersion "0.2.0"
+#define MyAppVersion "0.2.1"
 #define MyAppPublisher "Vaulty contributors"
 #define MyAppExeName "vaulty-gui.exe"
 

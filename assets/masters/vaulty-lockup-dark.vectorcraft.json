@@ -1,0 +1,21 @@
+[
+  {"command":"file.new","params":{"name":"Vaulty Lockup - Light Surface","width":940,"height":256,"units":"Pixels","backgroundContents":"transparent","colorMode":"rgb"}},
+  {"command":"path.create","params":{"d":"M128 18 C156 32 182.5 41 209 48 L209 116 C209 169.5 174.5 210.5 128 235 C81.5 210.5 47 169.5 47 116 L47 48 C73.5 41 100 32 128 18 Z","closed":true}},
+  {"command":"paint.setFill","params":{"color":"#1B1B1B"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"path.create","params":{"d":"M88 113 L88 96 C88 74 106 56 128 56 C150 56 168 74 168 96 L168 113 L154 113 L154 96 C154 82 142 70 128 70 C114 70 102 82 102 96 L102 113 Z","closed":true}},
+  {"command":"paint.setFill","params":{"color":"#F5F5F5"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"shape.rectangle","params":{"x":82,"y":105,"width":92,"height":80,"radius":15}},
+  {"command":"paint.setFill","params":{"color":"#F5F5F5"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"shape.ellipse","params":{"x":121,"y":131,"width":14,"height":14}},
+  {"command":"paint.setFill","params":{"color":"#1B1B1B"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"shape.rectangle","params":{"x":125.5,"y":141,"width":5,"height":18,"radius":2.5}},
+  {"command":"paint.setFill","params":{"color":"#1B1B1B"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"text.create","params":{"x":280,"y":164,"text":"Vaulty","font":"Inter","style":"SemiBold","size":110,"color":"#1B1B1B"}},
+  {"command":"file.saveAs","params":{"path":"assets/masters/vaulty-lockup-dark.vectorcraft"}},
+  {"command":"document.export","params":{"path":"assets/branding/vaulty-lockup-dark.svg","format":"svg"}}
+]

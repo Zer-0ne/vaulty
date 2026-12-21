@@ -1,0 +1,61 @@
+Vaulty Source-Available License 1.0
+
+Copyright (c) 2026 Vaulty contributors. All rights reserved.
+
+This repository is source-available, not open source. No permission is granted
+to use Vaulty's code for your own project, product, or derivative work. You may
+view the code and contribute to this project under the terms below.
+
+1. Viewing and contributing
+   You may view the source code in this repository, clone it, and build or run
+   an unmodified local copy solely to evaluate the project or to prepare and
+   test a contribution to this project. You may submit contributions (for
+   example pull requests or patches) to the project.
+
+2. Contributions
+   By submitting a contribution to this project, you grant the Vaulty
+   contributors a perpetual, worldwide, non-exclusive, royalty-free,
+   irrevocable license to use, reproduce, modify, distribute, and sublicense
+   your contribution as part of Vaulty. You represent that you have the right
+   to grant this license and that your contribution does not violate any third
+   party's rights.
+
+3. Restrictions
+   Except as expressly permitted in Section 1 or with prior written permission
+   from the copyright holders, you may not:
+   a. copy, reproduce, publish, or distribute the source code, compiled
+      binaries, or any substantial portion of them;
+   b. modify, adapt, translate, or create derivative works based on the source
+      code;
+   c. use the source code or any part of it in another product, service, or
+      project (including as a library, template, or starting point);
+   d. sell, sublicense, rent, lease, or otherwise commercially exploit the
+      source code or binaries;
+   e. remove or alter this license, copyright, or attribution notices.
+
+4. Names and marks
+   No license is granted to use the "Vaulty" name or logo except to refer to
+   this project or to describe a contribution to it.
+
+5. Third-party code
+   Third-party components remain under their own licenses. In particular,
+   `vendor/ctap-hid-fido2` is MIT-licensed (see `THIRD_PARTY.md` and
+   `vendor/ctap-hid-fido2/LICENSE`), and Rust dependencies retain their own
+   licenses. This license does not override those licenses for their code.
+
+6. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+   FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+   DEALINGS IN THE SOFTWARE.
+
+7. Termination
+   Any violation of this license terminates all permissions granted to you.
+   Sections 2, 4, 5, 6, and this section survive termination.
+
+This is a custom source-available license, not an OSI-approved open-source
+license. If you need a legally reviewed or standard license, consult a lawyer
+before relying on this text.

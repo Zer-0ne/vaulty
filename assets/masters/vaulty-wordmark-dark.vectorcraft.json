@@ -1,0 +1,6 @@
+[
+  {"command":"file.new","params":{"name":"Vaulty Wordmark - Light Surface","width":560,"height":160,"units":"Pixels","backgroundContents":"transparent","colorMode":"rgb"}},
+  {"command":"text.create","params":{"x":40,"y":119,"text":"Vaulty","font":"Inter","style":"SemiBold","size":96,"color":"#1B1B1B"}},
+  {"command":"file.saveAs","params":{"path":"assets/masters/vaulty-wordmark-dark.vectorcraft"}},
+  {"command":"document.export","params":{"path":"assets/branding/vaulty-wordmark-dark.svg","format":"svg"}}
+]

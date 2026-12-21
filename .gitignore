@@ -1,0 +1,47 @@
+# Build output
+/target/
+/mobile/target/
+/vendor/**/target/
+
+# Vaults and encrypted/plain exports (never commit user secrets)
+*.vaulty
+*.vaulty.*
+*.tmp-*
+vaulty-export.json
+bitwarden-export.json
+*.kdbx
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.asc
+*.gpg
+
+# Logs and temporary files
+*.log
+*.bak
+*.bak-*
+*.orig
+*.rej
+*.swp
+*.swo
+*~
+
+# Packaging / build artifacts
+/dist/
+/coverage/
+packaging/build/
+target/release/installer/
+
+# Editors and OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini

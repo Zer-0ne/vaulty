@@ -1,0 +1,6 @@
+[
+  {"command":"file.new","params":{"name":"Vaulty Wordmark","width":560,"height":160,"units":"Pixels","backgroundContents":"transparent","colorMode":"rgb"}},
+  {"command":"text.create","params":{"x":40,"y":119,"text":"Vaulty","font":"Inter","style":"SemiBold","size":96,"color":"#E6E6E6"}},
+  {"command":"file.saveAs","params":{"path":"assets/masters/vaulty-wordmark.vectorcraft"}},
+  {"command":"document.export","params":{"path":"assets/branding/vaulty-wordmark.svg","format":"svg"}}
+]

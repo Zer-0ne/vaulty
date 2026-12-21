@@ -1,0 +1,65 @@
+[package]
+name = "vaulty"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license-file = "LICENSE"
+publish = false
+readme = "README.md"
+authors = ["Vaulty contributors"]
+description = "Vaulty - a lightweight, local-first password vault with Bitwarden/Vaultwarden sync (unofficial)"
+keywords = ["password-manager", "vault", "bitwarden", "vaultwarden", "security"]
+categories = ["command-line-utilities", "gui", "cryptography"]
+
+[lib]
+name = "vaulty"
+path = "src/lib.rs"
+
+[[bin]]
+name = "vaulty"
+path = "src/main.rs"
+
+[[bin]]
+name = "vaulty-gui"
+path = "src/bin/vaulty-gui.rs"
+required-features = ["gui"]
+
+[features]
+default = ["gui"]
+gui = ["dep:eframe", "dep:arboard", "dep:keyring", "dep:png"]
+
+[dependencies]
+aes = "0.8"
+aes-gcm = "0.10"
+arboard = { version = "3", optional = true }
+argon2 = "0.5"
+base64 = "0.22"
+cbc = { version = "0.1", features = ["alloc"] }
+clap = { version = "4", features = ["derive", "env"] }
+ctap-hid-fido2 = "3.6"
+data-encoding = "2"
+directories = "6"
+eframe = { version = "0.38", optional = true, default-features = false, features = ["glow", "x11", "default_fonts"] }
+hkdf = "0.12"
+hmac = "0.12"
+keyring = { version = "3", optional = true }
+pbkdf2 = "0.12"
+png = { version = "0.18", optional = true }
+rand = "0.8"
+rsa = "0.10"
+getrandom = { version = "0.4", features = ["sys_rng"] }
+rsa_sha1 = { package = "sha1", version = "0.11" }
+rsa_sha2 = { package = "sha2", version = "0.11" }
+rpassword = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha1 = "0.10"
+sha2 = "0.10"
+thiserror = "2"
+tungstenite = { version = "0.30", default-features = false, features = ["handshake", "rustls-tls-webpki-roots"] }
+ureq = { version = "3", default-features = false, features = ["json", "rustls"] }
+uuid = { version = "1", features = ["v4", "serde"] }
+zeroize = { version = "1", features = ["derive"] }
+
+[patch.crates-io]
+ctap-hid-fido2 = { path = "vendor/ctap-hid-fido2" }

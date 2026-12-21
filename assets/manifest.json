@@ -1,0 +1,770 @@
+{
+  "name": "Vaulty brand asset pack",
+  "tools": {
+    "vector_art": "VectorCraft CLI 0.25.2",
+    "social_and_brand_sheet": "FigCraft CLI 0.20.0",
+    "mcp_used": false
+  },
+  "palette": {
+    "canvas": "#1B1B1B",
+    "panel": "#242424",
+    "control": "#2E2E2E",
+    "divider": "#414141",
+    "primary_text": "#E6E6E6",
+    "secondary_text": "#A6A6A6"
+  },
+  "files": [
+    {
+      "path": "assets/README.md",
+      "format": "md",
+      "bytes": 3294,
+      "dimensions": null
+    },
+    {
+      "path": "assets/branding/vaulty-brand-sheet.png",
+      "format": "png",
+      "bytes": 50468,
+      "dimensions": {
+        "dimensions": [
+          1440,
+          900
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/branding/vaulty-lockup-dark.svg",
+      "format": "svg",
+      "bytes": 4742,
+      "dimensions": {
+        "viewBox": [
+          0.0,
+          0.0,
+          940.0,
+          256.0
+        ],
+        "width": "940",
+        "height": "256"
+      }
+    },
+    {
+      "path": "assets/branding/vaulty-lockup.svg",
+      "format": "svg",
+      "bytes": 4736,
+      "dimensions": {
+        "viewBox": [
+          0.0,
+          0.0,
+          940.0,
+          256.0
+        ],
+        "width": "940",
+        "height": "256"
+      }
+    },
+    {
+      "path": "assets/branding/vaulty-mark.svg",
+      "format": "svg",
+      "bytes": 1072,
+      "dimensions": {
+        "viewBox": [
+          0.0,
+          0.0,
+          512.0,
+          512.0
+        ],
+        "width": "512",
+        "height": "512"
+      }
+    },
+    {
+      "path": "assets/branding/vaulty-wordmark-dark.svg",
+      "format": "svg",
+      "bytes": 3794,
+      "dimensions": {
+        "viewBox": [
+          0.0,
+          0.0,
+          560.0,
+          160.0
+        ],
+        "width": "560",
+        "height": "160"
+      }
+    },
+    {
+      "path": "assets/branding/vaulty-wordmark.svg",
+      "format": "svg",
+      "bytes": 3778,
+      "dimensions": {
+        "viewBox": [
+          0.0,
+          0.0,
+          560.0,
+          160.0
+        ],
+        "width": "560",
+        "height": "160"
+      }
+    },
+    {
+      "path": "assets/build_manifest.py",
+      "format": "py",
+      "bytes": 7197,
+      "dimensions": null
+    },
+    {
+      "path": "assets/icons/android/mipmap-hdpi/ic_launcher.png",
+      "format": "png",
+      "bytes": 1582,
+      "dimensions": {
+        "dimensions": [
+          72,
+          72
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/android/mipmap-mdpi/ic_launcher.png",
+      "format": "png",
+      "bytes": 1107,
+      "dimensions": {
+        "dimensions": [
+          48,
+          48
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/android/mipmap-xhdpi/ic_launcher.png",
+      "format": "png",
+      "bytes": 1917,
+      "dimensions": {
+        "dimensions": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/android/mipmap-xxhdpi/ic_launcher.png",
+      "format": "png",
+      "bytes": 2958,
+      "dimensions": {
+        "dimensions": [
+          144,
+          144
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/android/mipmap-xxxhdpi/ic_launcher.png",
+      "format": "png",
+      "bytes": 3884,
+      "dimensions": {
+        "dimensions": [
+          192,
+          192
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/vaulty-1024.png",
+      "format": "png",
+      "bytes": 24582,
+      "dimensions": {
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/vaulty-128.png",
+      "format": "png",
+      "bytes": 2690,
+      "dimensions": {
+        "dimensions": [
+          128,
+          128
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/vaulty-16.png",
+      "format": "png",
+      "bytes": 496,
+      "dimensions": {
+        "dimensions": [
+          16,
+          16
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/vaulty-24.png",
+      "format": "png",
+      "bytes": 670,
+      "dimensions": {
+        "dimensions": [
+          24,
+          24
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/vaulty-256.png",
+      "format": "png",
+      "bytes": 5229,
+      "dimensions": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/vaulty-32.png",
+      "format": "png",
+      "bytes": 823,
+      "dimensions": {
+        "dimensions": [
+          32,
+          32
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/vaulty-48.png",
+      "format": "png",
+      "bytes": 1107,
+      "dimensions": {
+        "dimensions": [
+          48,
+          48
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/vaulty-512.png",
+      "format": "png",
+      "bytes": 11073,
+      "dimensions": {
+        "dimensions": [
+          512,
+          512
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/icons/vaulty-64.png",
+      "format": "png",
+      "bytes": 1386,
+      "dimensions": {
+        "dimensions": [
+          64,
+          64
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/manifest.json",
+      "format": "json",
+      "bytes": null,
+      "dimensions": null
+    },
+    {
+      "path": "assets/masters/vaulty-brand-sheet.figcraft",
+      "format": "figcraft",
+      "bytes": 29810,
+      "dimensions": {
+        "frames": [
+          {
+            "name": "Vaulty Brand Sheet",
+            "dimensions": [
+              1440.0,
+              900.0
+            ]
+          }
+        ],
+        "missingFonts": []
+      }
+    },
+    {
+      "path": "assets/masters/vaulty-brand-sheet.figcraft.json",
+      "format": "json",
+      "bytes": 8114,
+      "dimensions": null
+    },
+    {
+      "path": "assets/masters/vaulty-icon-tile-preview.png",
+      "format": "png",
+      "bytes": 11073,
+      "dimensions": {
+        "dimensions": [
+          512,
+          512
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/masters/vaulty-icon-tile.vectorcraft",
+      "format": "vectorcraft",
+      "bytes": 48391,
+      "dimensions": {
+        "artboards": [
+          {
+            "name": "Artboard 1",
+            "dimensions": [
+              512.0,
+              512.0
+            ]
+          }
+        ],
+        "fonts": []
+      }
+    },
+    {
+      "path": "assets/masters/vaulty-icon-tile.vectorcraft.json",
+      "format": "json",
+      "bytes": 1844,
+      "dimensions": null
+    },
+    {
+      "path": "assets/masters/vaulty-lockup-dark.vectorcraft",
+      "format": "vectorcraft",
+      "bytes": 53570,
+      "dimensions": {
+        "artboards": [
+          {
+            "name": "Artboard 1",
+            "dimensions": [
+              940.0,
+              256.0
+            ]
+          }
+        ],
+        "fonts": [
+          {
+            "family": "Inter",
+            "missing": false,
+            "missingGlyphs": 0,
+            "objects": 1,
+            "resolved": {
+              "family": "Inter",
+              "style": "SemiBold"
+            },
+            "runs": 1,
+            "status": "exact",
+            "style": "SemiBold"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/masters/vaulty-lockup-dark.vectorcraft.json",
+      "format": "json",
+      "bytes": 1754,
+      "dimensions": null
+    },
+    {
+      "path": "assets/masters/vaulty-lockup.vectorcraft",
+      "format": "vectorcraft",
+      "bytes": 53532,
+      "dimensions": {
+        "artboards": [
+          {
+            "name": "Artboard 1",
+            "dimensions": [
+              940.0,
+              256.0
+            ]
+          }
+        ],
+        "fonts": [
+          {
+            "family": "Inter",
+            "missing": false,
+            "missingGlyphs": 0,
+            "objects": 1,
+            "resolved": {
+              "family": "Inter",
+              "style": "SemiBold"
+            },
+            "runs": 1,
+            "status": "exact",
+            "style": "SemiBold"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/masters/vaulty-lockup.vectorcraft.json",
+      "format": "json",
+      "bytes": 1738,
+      "dimensions": null
+    },
+    {
+      "path": "assets/masters/vaulty-mark-preview.png",
+      "format": "png",
+      "bytes": 8531,
+      "dimensions": {
+        "dimensions": [
+          512,
+          512
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "assets/masters/vaulty-mark.vectorcraft",
+      "format": "vectorcraft",
+      "bytes": 44145,
+      "dimensions": {
+        "artboards": [
+          {
+            "name": "Artboard 1",
+            "dimensions": [
+              512.0,
+              512.0
+            ]
+          }
+        ],
+        "fonts": []
+      }
+    },
+    {
+      "path": "assets/masters/vaulty-mark.vectorcraft.json",
+      "format": "json",
+      "bytes": 1717,
+      "dimensions": null
+    },
+    {
+      "path": "assets/masters/vaulty-og.figcraft",
+      "format": "figcraft",
+      "bytes": 20960,
+      "dimensions": {
+        "frames": [
+          {
+            "name": "Vaulty Open Graph",
+            "dimensions": [
+              1280.0,
+              630.0
+            ]
+          }
+        ],
+        "missingFonts": []
+      }
+    },
+    {
+      "path": "assets/masters/vaulty-og.figcraft.json",
+      "format": "json",
+      "bytes": 1479,
+      "dimensions": null
+    },
+    {
+      "path": "assets/masters/vaulty-wordmark-dark.vectorcraft",
+      "format": "vectorcraft",
+      "bytes": 34055,
+      "dimensions": {
+        "artboards": [
+          {
+            "name": "Artboard 1",
+            "dimensions": [
+              560.0,
+              160.0
+            ]
+          }
+        ],
+        "fonts": [
+          {
+            "family": "Inter",
+            "missing": false,
+            "missingGlyphs": 0,
+            "objects": 1,
+            "resolved": {
+              "family": "Inter",
+              "style": "SemiBold"
+            },
+            "runs": 1,
+            "status": "exact",
+            "style": "SemiBold"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/masters/vaulty-wordmark-dark.vectorcraft.json",
+      "format": "json",
+      "bytes": 515,
+      "dimensions": null
+    },
+    {
+      "path": "assets/masters/vaulty-wordmark.vectorcraft",
+      "format": "vectorcraft",
+      "bytes": 33989,
+      "dimensions": {
+        "artboards": [
+          {
+            "name": "Artboard 1",
+            "dimensions": [
+              560.0,
+              160.0
+            ]
+          }
+        ],
+        "fonts": [
+          {
+            "family": "Inter",
+            "missing": false,
+            "missingGlyphs": 0,
+            "objects": 1,
+            "resolved": {
+              "family": "Inter",
+              "style": "SemiBold"
+            },
+            "runs": 1,
+            "status": "exact",
+            "style": "SemiBold"
+          }
+        ]
+      }
+    },
+    {
+      "path": "assets/masters/vaulty-wordmark.vectorcraft.json",
+      "format": "json",
+      "bytes": 489,
+      "dimensions": null
+    },
+    {
+      "path": "assets/reproduce.sh",
+      "format": "sh",
+      "bytes": 2223,
+      "dimensions": null
+    },
+    {
+      "path": "assets/social/og-image.png",
+      "format": "png",
+      "bytes": 28876,
+      "dimensions": {
+        "dimensions": [
+          1280,
+          630
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        }
+      },
+      "alpha": true
+    },
+    {
+      "path": "packaging/icons/Vaulty.icns",
+      "format": "icns",
+      "bytes": 108820,
+      "dimensions": {
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        },
+        "sizes": [
+          [
+            512,
+            512,
+            2
+          ],
+          [
+            512,
+            512,
+            1
+          ],
+          [
+            256,
+            256,
+            2
+          ],
+          [
+            256,
+            256,
+            1
+          ],
+          [
+            128,
+            128,
+            2
+          ],
+          [
+            128,
+            128,
+            1
+          ],
+          [
+            32,
+            32,
+            2
+          ],
+          [
+            16,
+            16,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "path": "packaging/icons/vaulty.ico",
+      "format": "ico",
+      "bytes": 19716,
+      "dimensions": {
+        "dimensions": [
+          256,
+          256
+        ],
+        "mode": "RGBA",
+        "alpha": {
+          "present": true,
+          "nonempty": true
+        },
+        "sizes": [
+          [
+            16,
+            16
+          ],
+          [
+            32,
+            32
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            256,
+            256
+          ]
+        ]
+      }
+    },
+    {
+      "path": "packaging/vaulty.svg",
+      "format": "svg",
+      "bytes": 1072,
+      "dimensions": {
+        "viewBox": [
+          0.0,
+          0.0,
+          512.0,
+          512.0
+        ],
+        "width": "512",
+        "height": "512"
+      }
+    }
+  ]
+}

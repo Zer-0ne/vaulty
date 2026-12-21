@@ -1,0 +1,23 @@
+[
+  {"command":"file.new","params":{"name":"Vaulty App Icon Tile","width":512,"height":512,"units":"Pixels","backgroundContents":"transparent","colorMode":"rgb"}},
+  {"command":"shape.rectangle","params":{"x":20,"y":20,"width":472,"height":472,"radius":112}},
+  {"command":"paint.setFill","params":{"color":"#242424"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"path.create","params":{"d":"M256 68 C309 94 357 110 404 123 L404 239 C404 329 344 398 256 448 C168 398 108 329 108 239 L108 123 C155 110 203 94 256 68 Z","closed":true}},
+  {"command":"paint.setFill","params":{"color":"#E6E6E6"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"path.create","params":{"d":"M184 241 L184 210 C184 170 216 138 256 138 C296 138 328 170 328 210 L328 241 L302 241 L302 210 C302 184 282 164 256 164 C230 164 210 184 210 210 L210 241 Z","closed":true}},
+  {"command":"paint.setFill","params":{"color":"#242424"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"shape.rectangle","params":{"x":168,"y":226,"width":176,"height":151,"radius":28}},
+  {"command":"paint.setFill","params":{"color":"#242424"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"shape.ellipse","params":{"x":244,"y":274,"width":24,"height":24}},
+  {"command":"paint.setFill","params":{"color":"#E6E6E6"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"shape.rectangle","params":{"x":252,"y":293,"width":8,"height":31,"radius":4}},
+  {"command":"paint.setFill","params":{"color":"#E6E6E6"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"file.saveAs","params":{"path":"assets/masters/vaulty-icon-tile.vectorcraft"}},
+  {"command":"document.export","params":{"path":"assets/masters/vaulty-icon-tile-preview.png","format":"png","scale":1}}
+]

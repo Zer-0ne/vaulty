@@ -1,0 +1,21 @@
+[
+  {"command":"file.new","params":{"name":"Vaulty Mark - Dark UI","width":512,"height":512,"units":"Pixels","backgroundContents":"transparent","colorMode":"rgb"}},
+  {"command":"path.create","params":{"d":"M256 36 C312 64 365 82 418 96 L418 232 C418 339 349 421 256 470 C163 421 94 339 94 232 L94 96 C147 82 200 64 256 36 Z","closed":true}},
+  {"command":"paint.setFill","params":{"color":"#E6E6E6"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"path.create","params":{"d":"M176 226 L176 192 C176 148 212 112 256 112 C300 112 336 148 336 192 L336 226 L308 226 L308 192 C308 164 284 140 256 140 C228 140 204 164 204 192 L204 226 Z","closed":true}},
+  {"command":"paint.setFill","params":{"color":"#1B1B1B"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"shape.rectangle","params":{"x":164,"y":210,"width":184,"height":160,"radius":30}},
+  {"command":"paint.setFill","params":{"color":"#1B1B1B"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"shape.ellipse","params":{"x":242,"y":262,"width":28,"height":28}},
+  {"command":"paint.setFill","params":{"color":"#E6E6E6"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"shape.rectangle","params":{"x":251,"y":282,"width":10,"height":36,"radius":5}},
+  {"command":"paint.setFill","params":{"color":"#E6E6E6"}},
+  {"command":"paint.setStroke","params":{"none":true}},
+  {"command":"file.saveAs","params":{"path":"assets/masters/vaulty-mark.vectorcraft"}},
+  {"command":"document.export","params":{"path":"assets/branding/vaulty-mark.svg","format":"svg"}},
+  {"command":"document.export","params":{"path":"assets/masters/vaulty-mark-preview.png","format":"png","scale":1}}
+]

@@ -1,0 +1,45 @@
+name: audit
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  checks: write
+
+jobs:
+  rust-audit:
+    name: cargo audit + clippy + tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: RustSec advisory audit
+        uses: rustsec/audit-check@v2
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Format check
+        run: cargo fmt --all -- --check
+
+      - name: Clippy (CLI, tests, crypto, sync)
+        run: cargo clippy --all-targets --no-default-features -- -D warnings
+
+      - name: Clippy (GUI)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev libxcb-render0-dev libxcb-shape0-dev libxcb-xfixes0-dev libgl1-mesa-dev
+          cargo clippy --bin vaulty-gui -- -D warnings
+
+      - name: Tests (CLI, crypto, sync)
+        run: cargo test --no-default-features
+
+      - name: Mobile desktop-preview check
+        run: cargo check --manifest-path mobile/Cargo.toml

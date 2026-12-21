@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Vaulty
+Comment=Lightweight local-first password vault with Bitwarden/Vaultwarden sync
+Exec=vaulty-gui
+Icon=vaulty
+Terminal=false
+Categories=Utility;Security;
+Keywords=password;vault;bitwarden;vaultwarden;credentials;
+StartupWMClass=vaulty-gui

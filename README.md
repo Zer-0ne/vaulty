@@ -1,6 +1,6 @@
 # Vaulty
 
-Vaulty is an unofficial, source-available, local-first password vault written
+Vaulty is an unofficial, AGPL-3.0-only, local-first password vault written
 in Rust. It ships a CLI (`vaulty`) and a native desktop GUI (`vaulty-gui`) that
 share one encrypted vault file, import/export Bitwarden's unencrypted JSON
 format, and sync (pull + push) with Bitwarden/Vaultwarden servers.
@@ -25,8 +25,8 @@ from a lightweight native app.
 - **Compatible:** Bitwarden JSON import/export, Bitwarden/Vaultwarden login,
   sync, attachments, organizations/collections, Send, passkeys, and real-time
   websocket notifications.
-- **Source-available:** view the code and contribute; reuse in other projects
-  is not permitted (see [LICENSE](LICENSE)).
+- **Open source:** licensed under AGPL-3.0-only; you can inspect, fork,
+  modify, and redistribute under the license terms (see [LICENSE](LICENSE)).
 
 ## Brand assets
 
@@ -307,18 +307,16 @@ Quick workflow:
 
 1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
    and [AGENTS.md](AGENTS.md).
-2. Fork the repository and create a focused branch. Forking and modifying the
-   code solely to prepare and test a pull request is allowed under LICENSE
-   Section 1; redistribution or reuse in another project is not.
+2. Fork the repository and create a focused branch.
 3. Make the change, add or update tests, and run the checks above.
 4. Open a pull request using the repository PR template. Describe what
    changed, how you tested it, and any limits that remain.
 5. For security issues, use the private reporting path in
    [SECURITY.md](SECURITY.md). For setup help, see [SUPPORT.md](SUPPORT.md).
 
-Vaulty is source-available: you may view and contribute to this repository,
-but reuse in another project is not permitted. By contributing, you agree to
-the contribution license in [LICENSE](LICENSE).
+Vaulty is licensed under AGPL-3.0-only. You may use, study, fork, modify, and
+redistribute it under the terms of that license. By contributing, you agree
+your contribution is licensed under AGPL-3.0-only; no CLA is required.
 
 ## Release and signing
 
@@ -359,10 +357,9 @@ process: [docs/RELEASE.md](docs/RELEASE.md).
 
 ## License and third-party code
 
-Vaulty is source-available under the custom Vaulty Source-Available License
-1.0; see [LICENSE](LICENSE). You may view the code and contribute, and you may
-fork and modify it solely to prepare and test a contribution under LICENSE
-Section 1. You may not copy, redistribute, or reuse it in another project.
-This is **not** an OSI-approved open-source license. Vendored
-`vendor/ctap-hid-fido2` remains MIT-licensed (see [THIRD_PARTY.md](THIRD_PARTY.md));
-other dependencies retain their own licenses.
+Vaulty is licensed under AGPL-3.0-only; see [LICENSE](LICENSE). You may use,
+study, fork, modify, and redistribute it under the license terms, including
+network use under AGPL Section 13. Closed-source reuse and proprietary
+redistribution are not allowed. Vendored `vendor/ctap-hid-fido2` remains
+MIT-licensed (see [THIRD_PARTY.md](THIRD_PARTY.md)); other dependencies retain
+their own licenses.

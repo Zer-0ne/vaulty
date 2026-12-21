@@ -4,6 +4,13 @@ All notable changes to Vaulty are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 semantic versions.
 
+## [Unreleased]
+
+### Changed
+
+- Relicensed from the Vaulty Source-Available License 1.0 to AGPL-3.0-only
+  (OSI-approved).
+
 ## [0.2.1] - 2026-12-21
 
 ### Fixed

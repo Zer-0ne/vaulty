@@ -1,7 +1,7 @@
 # Contributing to Vaulty
 
 Thanks for considering a contribution! Vaulty is an unofficial,
-source-available Bitwarden-compatible vault. Please keep changes small, tested, and focused.
+AGPL-3.0-only Bitwarden-compatible vault. Please keep changes small, tested, and focused.
 
 ## Ground rules
 
@@ -128,10 +128,7 @@ Maintainers: see [docs/RELEASE.md](docs/RELEASE.md). Releases are cut from tags
 
 ## License
 
-Vaulty is source-available under the custom Vaulty Source-Available License
-1.0 (see [LICENSE](LICENSE)); it is not OSI open source and reuse in other
-projects is not permitted. Forking, cloning, and modifying the code solely to
-prepare and test a contribution or pull request is allowed under LICENSE
-Section 1. By submitting a contribution, you grant the project the contribution
-license described in Section 2 of that file and confirm you have the right to
-do so.
+Vaulty is licensed under AGPL-3.0-only (see [LICENSE](LICENSE)). You may use,
+study, fork, modify, and redistribute it under the license terms, including
+network use under AGPL Section 13. By contributing you agree your contribution
+is licensed under AGPL-3.0-only; no CLA required.

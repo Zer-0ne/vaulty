@@ -1,6 +1,6 @@
 # Vaulty security notes
 
-Vaulty is an unofficial, source-available local-first password vault with
+Vaulty is an unofficial, AGPL-3.0-only local-first password vault with
 Bitwarden/Vaultwarden sync. This document records the threat model, the
 cryptography used, and the limits of the current implementation. It is not a
 third-party audit.

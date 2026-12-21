@@ -6,15 +6,15 @@ project's invariants, commands, and pitfalls.
 
 ## Mission and constraints
 
-Vaulty is an unofficial, source-available, local-first Rust password vault with
+Vaulty is an unofficial, AGPL-3.0-only, local-first Rust password vault with
 a CLI (`vaulty`) and egui GUI (`vaulty-gui`), compatible with Bitwarden JSON and
 Bitwarden/Vaultwarden sync. The project must build and run on Linux and
 Windows, stay small, and remain honest about untested/platform limits.
 
-License rule: Vaulty is source-available under the custom Vaulty
-Source-Available License 1.0 (not OSI open source). Do not relicense it, copy
-its code into another project, or describe it as MIT/open-source. Vendored
-`ctap-hid-fido2` remains MIT; keep its license file and attribution.
+License rule: Vaulty is licensed under AGPL-3.0-only (OSI-approved open
+source). Do not relicense it to a proprietary license, remove license notices,
+or describe it as MIT. Vendored `ctap-hid-fido2` remains MIT; keep its license
+file and attribution.
 
 Non-negotiable rules:
 

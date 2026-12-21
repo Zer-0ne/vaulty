@@ -3,7 +3,7 @@ name = "vaulty-mobile"
 version = "0.2.1"
 edition = "2024"
 rust-version = "1.85"
-license-file = "../LICENSE"
+license = "AGPL-3.0-only"
 publish = false
 description = "Vaulty mobile (Rust/egui) — Android + desktop preview"
 

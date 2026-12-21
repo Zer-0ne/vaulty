@@ -1,8 +1,7 @@
 # Third-party code and licenses
 
-Vaulty is source-available under the custom Vaulty Source-Available License
-1.0 (see `LICENSE`), not an OSI open-source license. It depends on third-party
-Rust crates
+Vaulty is licensed under AGPL-3.0-only (see `LICENSE`), an OSI-approved open
+source license. It depends on third-party Rust crates
 resolved in `Cargo.lock`; each crate retains its own license. Run
 `cargo metadata` / `cargo deny` / `cargo audit` or inspect crates.io for the
 full dependency license set. `cargo audit` runs in CI.

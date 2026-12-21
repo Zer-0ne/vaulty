@@ -5,13 +5,16 @@
 //! It uses the shared `vaulty` core with `default-features = false`.
 
 use eframe::egui;
+use std::fs;
 use std::path::Path;
 use vaulty::sync::{
-    TwoFactorAuth, default_two_factor_provider, sync_with_server_2fa, two_factor_provider_name,
+    TwoFactorAuth, create_text_send, default_two_factor_provider, delete_send, send_link,
+    sync_with_server_2fa, two_factor_provider_name,
 };
 use vaulty::{
-    Item, ItemKind, UnlockedVault, VaultError, create_vault, default_vault_path, item_matches,
-    totp_now,
+    GeneratorOptions, Item, ItemKind, SendItem, UnlockedVault, VaultError, add_attachment,
+    attachment_bytes, create_vault, default_vault_path, ensure_collection, ensure_folder,
+    generate_password, item_matches, record_password_change, totp_now,
 };
 use zeroize::Zeroize;
 
@@ -23,13 +26,27 @@ pub struct MobileApp {
     vault: Option<UnlockedVault>,
     search: String,
     selected_id: Option<String>,
+    draft: Option<Item>,
     show_password: bool,
     status: String,
     error: Option<String>,
+    confirm_delete: bool,
+    new_kind: ItemKind,
     new_name: String,
     new_username: String,
     new_password: String,
     new_url: String,
+    folder_new: String,
+    collection_new: String,
+    attach_path: String,
+    download_path: String,
+    field_name: String,
+    field_value: String,
+    send_name: String,
+    send_text: String,
+    send_password: String,
+    send_days: String,
+    send_link_out: String,
     sync_server: String,
     sync_email: String,
     sync_password: String,
@@ -52,13 +69,27 @@ impl MobileApp {
             vault: None,
             search: String::new(),
             selected_id: None,
+            draft: None,
             show_password: false,
             status: String::new(),
             error: None,
+            confirm_delete: false,
+            new_kind: ItemKind::Login,
             new_name: String::new(),
             new_username: String::new(),
             new_password: String::new(),
             new_url: String::new(),
+            folder_new: String::new(),
+            collection_new: String::new(),
+            attach_path: String::new(),
+            download_path: String::new(),
+            field_name: String::new(),
+            field_value: String::new(),
+            send_name: String::new(),
+            send_text: String::new(),
+            send_password: String::new(),
+            send_days: "7".to_string(),
+            send_link_out: String::new(),
             sync_server: String::new(),
             sync_email: String::new(),
             sync_password: String::new(),
@@ -121,14 +152,39 @@ impl MobileApp {
         self.password.zeroize();
         self.confirm.zeroize();
         self.sync_password.zeroize();
+        self.new_password.zeroize();
+        self.send_password.zeroize();
         self.selected_id = None;
+        self.draft = None;
         self.show_password = false;
+        self.confirm_delete = false;
         self.sync_two_factor.clear();
         self.sync_two_factor_providers.clear();
         self.status = "Locked.".to_string();
     }
 
-    fn add_login(&mut self) {
+    fn select(&mut self, id: &str) {
+        self.selected_id = Some(id.to_string());
+        self.draft = self
+            .vault
+            .as_ref()
+            .and_then(|v| v.data().items.iter().find(|i| i.id == id).cloned());
+        self.show_password = false;
+        self.confirm_delete = false;
+        self.error = None;
+    }
+
+    fn reload_draft(&mut self) {
+        let Some(id) = self.selected_id.clone() else {
+            return;
+        };
+        self.draft = self
+            .vault
+            .as_ref()
+            .and_then(|v| v.data().items.iter().find(|i| i.id == id).cloned());
+    }
+
+    fn add_item(&mut self) {
         let name = self.new_name.trim().to_string();
         if name.is_empty() {
             self.error = Some("Item name cannot be empty.".to_string());
@@ -137,7 +193,7 @@ impl MobileApp {
         let Some(vault) = self.vault.as_mut() else {
             return;
         };
-        let mut item = Item::new_with_kind(name, ItemKind::Login);
+        let mut item = Item::new_with_kind(name, self.new_kind);
         item.username = self.new_username.trim().to_string();
         item.password = self.new_password.clone();
         item.url = self.new_url.trim().to_string();
@@ -148,9 +204,242 @@ impl MobileApp {
                 self.new_username.clear();
                 self.new_password.zeroize();
                 self.new_url.clear();
-                self.selected_id = Some(id);
                 self.error = None;
-                self.status = "Login added.".to_string();
+                self.status = "Item added.".to_string();
+                self.select(&id);
+            }
+            Err(e) => self.error = Some(e.to_string()),
+        }
+    }
+
+    fn save_draft(&mut self) {
+        let Some(mut draft) = self.draft.clone() else {
+            return;
+        };
+        if draft.name.trim().is_empty() {
+            self.error = Some("Item name cannot be empty.".to_string());
+            return;
+        }
+        let Some(vault) = self.vault.as_mut() else {
+            return;
+        };
+        if let Some(old) = vault.data().items.iter().find(|i| i.id == draft.id) {
+            if old.password != draft.password {
+                record_password_change(&mut draft, &old.password);
+            }
+            if let Some(slot) = vault.data_mut().items.iter_mut().find(|i| i.id == draft.id) {
+                *slot = draft.clone();
+            }
+        } else {
+            let id = vault.add_item(draft.clone());
+            self.selected_id = Some(id);
+        }
+        match vault.save() {
+            Ok(()) => {
+                self.draft = Some(draft);
+                self.confirm_delete = false;
+                self.error = None;
+                self.status = "Item saved.".to_string();
+            }
+            Err(e) => self.error = Some(e.to_string()),
+        }
+    }
+
+    fn delete_draft(&mut self) {
+        let Some(draft) = self.draft.clone() else {
+            return;
+        };
+        let Some(vault) = self.vault.as_mut() else {
+            return;
+        };
+        match vault.delete_item(&draft.id) {
+            Ok(removed) => match vault.save() {
+                Ok(()) => {
+                    self.draft = None;
+                    self.selected_id = None;
+                    self.confirm_delete = false;
+                    self.error = None;
+                    self.status = format!("Deleted '{}'.", removed.name);
+                }
+                Err(e) => self.error = Some(e.to_string()),
+            },
+            Err(e) => self.error = Some(e.to_string()),
+        }
+    }
+
+    fn add_folder(&mut self) {
+        let Some(vault) = self.vault.as_mut() else {
+            return;
+        };
+        let name = self.folder_new.trim().to_string();
+        if name.is_empty() {
+            self.error = Some("Folder name cannot be empty.".to_string());
+            return;
+        }
+        let id = ensure_folder(vault.data_mut(), &name);
+        if let Some(draft) = self.draft.as_mut() {
+            draft.folder_id = id;
+        }
+        match vault.save() {
+            Ok(()) => {
+                self.folder_new.clear();
+                self.error = None;
+                self.status = format!("Folder '{name}' ready.");
+            }
+            Err(e) => self.error = Some(e.to_string()),
+        }
+    }
+
+    fn add_collection(&mut self) {
+        let Some(vault) = self.vault.as_mut() else {
+            return;
+        };
+        let name = self.collection_new.trim().to_string();
+        if name.is_empty() {
+            self.error = Some("Collection name cannot be empty.".to_string());
+            return;
+        }
+        let id = ensure_collection(vault.data_mut(), &name, "");
+        if let Some(draft) = self.draft.as_mut()
+            && !draft.collection_ids.contains(&id)
+        {
+            draft.collection_ids.push(id);
+        }
+        match vault.save() {
+            Ok(()) => {
+                self.collection_new.clear();
+                self.error = None;
+                self.status = format!("Collection '{name}' ready.");
+            }
+            Err(e) => self.error = Some(e.to_string()),
+        }
+    }
+
+    fn attach_file(&mut self) {
+        let path = self.attach_path.trim().to_string();
+        if path.is_empty() {
+            self.error = Some("Enter a file path to attach.".to_string());
+            return;
+        }
+        let bytes = match fs::read(&path) {
+            Ok(b) => b,
+            Err(e) => {
+                self.error = Some(format!("Cannot read {path}: {e}"));
+                return;
+            }
+        };
+        let name = Path::new(&path)
+            .file_name()
+            .and_then(|s| s.to_str())
+            .unwrap_or("attachment");
+        let Some(draft) = self.draft.as_mut() else {
+            return;
+        };
+        match add_attachment(draft, name, &bytes) {
+            Ok(_) => {
+                self.attach_path.clear();
+                self.error = None;
+                self.status = "Attachment added. Save the item to persist.".to_string();
+            }
+            Err(e) => self.error = Some(e.to_string()),
+        }
+    }
+
+    fn save_attachment(&mut self, attachment_id: &str) {
+        let Some(draft) = self.draft.as_ref() else {
+            return;
+        };
+        let Some(att) = draft.attachments.iter().find(|a| a.id == attachment_id) else {
+            return;
+        };
+        let path = self.download_path.trim().to_string();
+        if path.is_empty() {
+            self.error = Some("Enter a download path first.".to_string());
+            return;
+        }
+        match attachment_bytes(att) {
+            Ok(bytes) => match fs::write(&path, bytes) {
+                Ok(()) => {
+                    self.error = None;
+                    self.status = format!("Saved attachment to {path}.");
+                }
+                Err(e) => self.error = Some(e.to_string()),
+            },
+            Err(e) => self.error = Some(e.to_string()),
+        }
+    }
+
+    fn detach(&mut self, attachment_id: &str) {
+        let Some(draft) = self.draft.as_mut() else {
+            return;
+        };
+        draft.attachments.retain(|a| a.id != attachment_id);
+        self.status = "Attachment removed. Save the item to persist.".to_string();
+    }
+
+    fn create_send(&mut self) {
+        let server = self.sync_server.trim().to_string();
+        let email = self.sync_email.trim().to_string();
+        let password = self.sync_password.clone();
+        if server.is_empty() || email.is_empty() || password.is_empty() {
+            self.error = Some("Fill server URL, email and master password in Sync first.".to_string());
+            return;
+        }
+        let days = self.send_days.trim().parse::<u64>().unwrap_or(7);
+        let send_password = if self.send_password.is_empty() {
+            None
+        } else {
+            Some(self.send_password.as_str())
+        };
+        let result = create_text_send(
+            &server,
+            &email,
+            &password,
+            None,
+            self.send_name.trim(),
+            &self.send_text,
+            "",
+            send_password,
+            None,
+            days,
+            false,
+        );
+        match result {
+            Ok(send) => {
+                if let Some(vault) = self.vault.as_mut() {
+                    vault.data_mut().sends.push(send.clone());
+                    let _ = vault.save();
+                    match send_link(&server, &send) {
+                        Ok(link) => {
+                            self.send_link_out = link;
+                            self.status = "Text Send created.".to_string();
+                        }
+                        Err(e) => self.error = Some(e.to_string()),
+                    }
+                    self.send_name.clear();
+                    self.send_text.clear();
+                    self.send_password.zeroize();
+                }
+            }
+            Err(e) => self.error = Some(e.to_string()),
+        }
+    }
+
+    fn delete_send_item(&mut self, send_id: &str) {
+        let server = self.sync_server.trim().to_string();
+        let email = self.sync_email.trim().to_string();
+        let password = self.sync_password.clone();
+        if server.is_empty() || email.is_empty() || password.is_empty() {
+            self.error = Some("Fill server URL, email and master password in Sync first.".to_string());
+            return;
+        }
+        match delete_send(&server, &email, &password, None, send_id) {
+            Ok(()) => {
+                if let Some(vault) = self.vault.as_mut() {
+                    vault.data_mut().sends.retain(|s| s.id != send_id);
+                    let _ = vault.save();
+                }
+                self.status = "Send deleted.".to_string();
             }
             Err(e) => self.error = Some(e.to_string()),
         }
@@ -195,8 +484,9 @@ impl MobileApp {
                     self.error = None;
                     self.sync_two_factor.clear();
                     self.sync_two_factor_providers.clear();
+                    self.reload_draft();
                     self.status = format!(
-                        "Sync: {} added, {} updated, {} pushed, {} deleted, {} conflict(s)",
+                        "Sync: {} added, {} updated, {} pushed, {} deleted, {} conflicts",
                         report.added,
                         report.updated,
                         report.pushed,
@@ -224,7 +514,7 @@ impl MobileApp {
     fn locked_ui(&mut self, ui: &mut egui::Ui) {
         ui.add_space(24.0);
         ui.heading("Vaulty");
-        ui.label("Local-first password vault");
+        ui.label("Encrypted vault on this device");
         ui.add_space(12.0);
         ui.label("Vault path");
         ui.add(egui::TextEdit::singleline(&mut self.path).desired_width(f32::INFINITY));
@@ -269,6 +559,267 @@ impl MobileApp {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
+    fn item_editor_ui(
+        ui: &mut egui::Ui,
+        draft: &mut Item,
+        folder_options: &[(String, String)],
+        collection_options: &[(String, String)],
+        show_password: &mut bool,
+        confirm_delete: &mut bool,
+        folder_new: &mut String,
+        collection_new: &mut String,
+        attach_path: &mut String,
+        download_path: &mut String,
+        field_name: &mut String,
+        field_value: &mut String,
+        actions: &mut MobileActions,
+    ) {
+        ui.heading(if draft.name.trim().is_empty() {
+            "(unnamed)"
+        } else {
+            &draft.name
+        });
+        egui::Grid::new("mobile_edit_grid")
+            .num_columns(2)
+            .spacing([8.0, 6.0])
+            .show(ui, |ui| {
+                ui.label("Kind");
+                egui::ComboBox::from_id_salt("mobile_edit_kind")
+                    .selected_text(draft.kind.label())
+                    .show_ui(ui, |ui| {
+                        for kind in [
+                            ItemKind::Login,
+                            ItemKind::SecureNote,
+                            ItemKind::Card,
+                            ItemKind::Identity,
+                            ItemKind::SshKey,
+                        ] {
+                            ui.selectable_value(&mut draft.kind, kind, kind.label());
+                        }
+                    });
+                ui.end_row();
+                ui.label("Name");
+                ui.add(egui::TextEdit::singleline(&mut draft.name).desired_width(f32::INFINITY));
+                ui.end_row();
+                ui.label("Username");
+                ui.add(
+                    egui::TextEdit::singleline(&mut draft.username).desired_width(f32::INFINITY),
+                );
+                ui.end_row();
+                ui.label("Password");
+                ui.horizontal(|ui| {
+                    ui.add(
+                        egui::TextEdit::singleline(&mut draft.password)
+                            .password(!*show_password)
+                            .desired_width(170.0),
+                    );
+                    if ui.button(if *show_password { "Hide" } else { "Show" }).clicked() {
+                        *show_password = !*show_password;
+                    }
+                    if ui.button("Generate").clicked() {
+                        match generate_password(&GeneratorOptions::default()) {
+                            Ok(pw) => draft.password = pw,
+                            Err(e) => actions.error = Some(e.to_string()),
+                        }
+                    }
+                });
+                ui.end_row();
+                ui.label("URL");
+                ui.add(egui::TextEdit::singleline(&mut draft.url).desired_width(f32::INFINITY));
+                ui.end_row();
+                ui.label("TOTP");
+                ui.add(egui::TextEdit::singleline(&mut draft.totp).desired_width(f32::INFINITY));
+                ui.end_row();
+                ui.label("Notes");
+                ui.add(
+                    egui::TextEdit::multiline(&mut draft.notes)
+                        .desired_width(f32::INFINITY)
+                        .desired_rows(2),
+                );
+                ui.end_row();
+                ui.label("Folder");
+                let folder_text = folder_options
+                    .iter()
+                    .find(|(id, _)| id == &draft.folder_id)
+                    .map(|(_, n)| n.as_str())
+                    .unwrap_or("No folder");
+                egui::ComboBox::from_id_salt("mobile_edit_folder")
+                    .selected_text(folder_text)
+                    .show_ui(ui, |ui| {
+                        for (id, name) in folder_options {
+                            ui.selectable_value(&mut draft.folder_id, id.clone(), name);
+                        }
+                    });
+                ui.end_row();
+                ui.label("Favorite");
+                ui.checkbox(&mut draft.favorite, "Favorite");
+                ui.end_row();
+            });
+
+        if !draft.totp.is_empty()
+            && let Ok(code) = totp_now(&draft.totp)
+        {
+            ui.monospace(format!("TOTP code: {code}"));
+        }
+
+        ui.horizontal(|ui| {
+            ui.add(
+                egui::TextEdit::singleline(folder_new)
+                    .hint_text("New folder")
+                    .desired_width(110.0),
+            );
+            if ui.button("Add folder").clicked() {
+                actions.add_folder = true;
+            }
+        });
+        ui.collapsing("Collections", |ui| {
+            if collection_options.is_empty() {
+                ui.weak("No collections yet.");
+            }
+            for (id, name) in collection_options {
+                let mut checked = draft.collection_ids.contains(id);
+                if ui.checkbox(&mut checked, name).changed() {
+                    if checked {
+                        draft.collection_ids.push(id.clone());
+                    } else {
+                        draft.collection_ids.retain(|c| c != id);
+                    }
+                }
+            }
+            ui.horizontal(|ui| {
+                ui.add(
+                    egui::TextEdit::singleline(collection_new)
+                        .hint_text("New collection")
+                        .desired_width(120.0),
+                );
+                if ui.button("Add collection").clicked() {
+                    actions.add_collection = true;
+                }
+            });
+        });
+
+        ui.collapsing("Password history", |ui| {
+            if draft.password_history.is_empty() {
+                ui.weak("No saved password history.");
+            }
+            let mut restore_idx = None;
+            for (idx, entry) in draft.password_history.iter().enumerate() {
+                ui.horizontal(|ui| {
+                    ui.monospace(format!("{}  {}", entry.last_used_date, entry.password));
+                    if ui.button("Restore").clicked() {
+                        restore_idx = Some(idx);
+                    }
+                });
+            }
+            if let Some(idx) = restore_idx
+                && let Some(entry) = draft.password_history.get(idx)
+            {
+                draft.password = entry.password.clone();
+            }
+        });
+
+        ui.collapsing("Custom fields", |ui| {
+            let mut remove_idx = None;
+            for (idx, field) in draft.fields.iter().enumerate() {
+                ui.horizontal(|ui| {
+                    ui.monospace(format!("{}: {}", field.name, field.value));
+                    if ui.button("Remove").clicked() {
+                        remove_idx = Some(idx);
+                    }
+                });
+            }
+            if let Some(idx) = remove_idx {
+                draft.fields.remove(idx);
+            }
+            ui.horizontal(|ui| {
+                ui.add(
+                    egui::TextEdit::singleline(field_name)
+                        .hint_text("Field name")
+                        .desired_width(110.0),
+                );
+                ui.add(
+                    egui::TextEdit::singleline(field_value)
+                        .hint_text("Value")
+                        .desired_width(110.0),
+                );
+                if ui.button("Add field").clicked()
+                    && !field_name.trim().is_empty()
+                {
+                    draft.fields.push(vaulty::CustomField {
+                        name: field_name.trim().to_string(),
+                        value: field_value.clone(),
+                        hidden: false,
+                    });
+                    field_name.clear();
+                    field_value.clear();
+                }
+            });
+        });
+
+        ui.collapsing("Attachments", |ui| {
+            if draft.attachments.is_empty() {
+                ui.weak("No attachments.");
+            }
+            let mut detach_id = None;
+            let mut save_id = None;
+            for att in &draft.attachments {
+                ui.horizontal(|ui| {
+                    ui.monospace(format!("{} ({} bytes)", att.file_name, att.size));
+                    if ui.button("Save").clicked() {
+                        save_id = Some(att.id.clone());
+                    }
+                    if ui.button("Detach").clicked() {
+                        detach_id = Some(att.id.clone());
+                    }
+                });
+            }
+            ui.add(
+                egui::TextEdit::singleline(download_path)
+                    .hint_text("Download path")
+                    .desired_width(f32::INFINITY),
+            );
+            ui.add(
+                egui::TextEdit::singleline(attach_path)
+                    .hint_text("File path to attach")
+                    .desired_width(f32::INFINITY),
+            );
+            if ui.button("Attach file").clicked() {
+                actions.attach = true;
+            }
+            actions.save_attachment_id = save_id;
+            actions.detach_id = detach_id;
+        });
+
+        ui.collapsing("Passkeys", |ui| {
+            if draft.passkeys.is_empty() {
+                ui.weak("No passkeys stored.");
+            }
+            for passkey in &draft.passkeys {
+                ui.monospace(format!(
+                    "{}  |  {}  |  {}",
+                    passkey.rp_id, passkey.user_name, passkey.credential_id
+                ));
+            }
+        });
+
+        ui.add_space(6.0);
+        ui.horizontal(|ui| {
+            if ui.button("Save changes").clicked() {
+                actions.save = true;
+            }
+            if !*confirm_delete {
+                if ui.button("Delete").clicked() {
+                    *confirm_delete = true;
+                }
+            } else if ui.button("Confirm delete").clicked() {
+                actions.delete = true;
+            } else if ui.button("Cancel").clicked() {
+                *confirm_delete = false;
+            }
+        });
+    }
+
     fn unlocked_ui(&mut self, ui: &mut egui::Ui) {
         let items: Vec<(String, String, String)> = self
             .vault
@@ -282,10 +833,39 @@ impl MobileApp {
                     .collect()
             })
             .unwrap_or_default();
-        let selected: Option<Item> = self.vault.as_ref().and_then(|v| {
-            let id = self.selected_id.as_ref()?;
-            v.data().items.iter().find(|i| &i.id == id).cloned()
-        });
+        let folder_options: Vec<(String, String)> = std::iter::once((
+            String::new(),
+            "No folder".to_string(),
+        ))
+        .chain(
+            self.vault
+                .as_ref()
+                .map(|v| {
+                    v.data()
+                        .folders
+                        .iter()
+                        .map(|f| (f.id.clone(), f.name.clone()))
+                        .collect::<Vec<_>>()
+                })
+                .unwrap_or_default(),
+        )
+        .collect();
+        let collection_options: Vec<(String, String)> = self
+            .vault
+            .as_ref()
+            .map(|v| {
+                v.data()
+                    .collections
+                    .iter()
+                    .map(|c| (c.id.clone(), c.name.clone()))
+                    .collect::<Vec<_>>()
+            })
+            .unwrap_or_default();
+        let sends: Vec<SendItem> = self
+            .vault
+            .as_ref()
+            .map(|v| v.data().sends.clone())
+            .unwrap_or_default();
 
         ui.horizontal(|ui| {
             ui.heading("Vaulty");
@@ -308,7 +888,7 @@ impl MobileApp {
 
         egui::ScrollArea::vertical()
             .id_salt("mobile_items")
-            .max_height(190.0)
+            .max_height(170.0)
             .show(ui, |ui| {
                 if items.is_empty() {
                     ui.weak("No items match.");
@@ -318,67 +898,54 @@ impl MobileApp {
                     let label = if username.is_empty() {
                         name.clone()
                     } else {
-                        format!("{name} — {username}")
+                        format!("{name} - {username}")
                     };
                     if ui.selectable_label(selected_row, label).clicked() {
-                        self.selected_id = Some(id.clone());
-                        self.show_password = false;
+                        self.select(id);
                     }
                 }
             });
         ui.separator();
 
+        let mut actions = MobileActions::default();
         egui::ScrollArea::vertical()
             .id_salt("mobile_detail")
             .show(ui, |ui| {
-                if let Some(item) = &selected {
-                    ui.heading(&item.name);
-                    ui.label(format!("Kind: {:?}", item.kind));
-                    if !item.username.is_empty() {
-                        ui.monospace(format!("Username: {}", item.username));
-                    }
-                    if !item.password.is_empty() {
-                        ui.horizontal(|ui| {
-                            let text = if self.show_password {
-                                item.password.clone()
-                            } else {
-                                "••••••••••••".to_string()
-                            };
-                            ui.monospace(format!("Password: {text}"));
-                            if ui
-                                .button(if self.show_password { "Hide" } else { "Show" })
-                                .clicked()
-                            {
-                                self.show_password = !self.show_password;
-                            }
-                        });
-                    }
-                    if !item.url.is_empty() {
-                        ui.monospace(format!("URL: {}", item.url));
-                    }
-                    if !item.totp.is_empty()
-                        && let Ok(code) = totp_now(&item.totp)
-                    {
-                        ui.monospace(format!("TOTP: {code}"));
-                    }
-                    if !item.notes.is_empty() {
-                        ui.label("Notes:");
-                        ui.monospace(&item.notes);
-                    }
-                    for field in &item.fields {
-                        let value = if field.hidden && !self.show_password {
-                            "••••••••".to_string()
-                        } else {
-                            field.value.clone()
-                        };
-                        ui.monospace(format!("{}: {value}", field.name));
-                    }
+                if let Some(draft) = self.draft.as_mut() {
+                    Self::item_editor_ui(
+                        ui,
+                        draft,
+                        &folder_options,
+                        &collection_options,
+                        &mut self.show_password,
+                        &mut self.confirm_delete,
+                        &mut self.folder_new,
+                        &mut self.collection_new,
+                        &mut self.attach_path,
+                        &mut self.download_path,
+                        &mut self.field_name,
+                        &mut self.field_value,
+                        &mut actions,
+                    );
                 } else {
-                    ui.weak("Select an item to view details.");
+                    ui.weak("Select an item to view or edit details.");
                 }
 
                 ui.separator();
-                ui.collapsing("Add login", |ui| {
+                ui.collapsing("Add item", |ui| {
+                    egui::ComboBox::from_id_salt("mobile_new_kind")
+                        .selected_text(self.new_kind.label())
+                        .show_ui(ui, |ui| {
+                            for kind in [
+                                ItemKind::Login,
+                                ItemKind::SecureNote,
+                                ItemKind::Card,
+                                ItemKind::Identity,
+                                ItemKind::SshKey,
+                            ] {
+                                ui.selectable_value(&mut self.new_kind, kind, kind.label());
+                            }
+                        });
                     ui.add(
                         egui::TextEdit::singleline(&mut self.new_name)
                             .hint_text("Name")
@@ -400,8 +967,55 @@ impl MobileApp {
                             .hint_text("URL")
                             .desired_width(f32::INFINITY),
                     );
-                    if ui.button("Add login").clicked() {
-                        self.add_login();
+                    if ui.button("Add item").clicked() {
+                        self.add_item();
+                    }
+                });
+
+                ui.collapsing("Send", |ui| {
+                    if sends.is_empty() {
+                        ui.weak("No sends in the local vault.");
+                    }
+                    for send in &sends {
+                        ui.horizontal(|ui| {
+                            ui.monospace(format!(
+                                "{}  [{}]  access={}",
+                                send.name,
+                                if send.send_type == 1 { "file" } else { "text" },
+                                send.access_count
+                            ));
+                            if ui.button("Delete").clicked() {
+                                actions.delete_send_id = Some(send.id.clone());
+                            }
+                        });
+                    }
+                    ui.add(
+                        egui::TextEdit::singleline(&mut self.send_name)
+                            .hint_text("Send name")
+                            .desired_width(f32::INFINITY),
+                    );
+                    ui.add(
+                        egui::TextEdit::multiline(&mut self.send_text)
+                            .hint_text("Text to share")
+                            .desired_width(f32::INFINITY)
+                            .desired_rows(2),
+                    );
+                    ui.add(
+                        egui::TextEdit::singleline(&mut self.send_password)
+                            .password(true)
+                            .hint_text("Password (optional)")
+                            .desired_width(f32::INFINITY),
+                    );
+                    ui.add(
+                        egui::TextEdit::singleline(&mut self.send_days)
+                            .hint_text("Delete after days (1-31)")
+                            .desired_width(f32::INFINITY),
+                    );
+                    if ui.button("Create text Send").clicked() {
+                        self.create_send();
+                    }
+                    if !self.send_link_out.is_empty() {
+                        ui.monospace(&self.send_link_out);
                     }
                 });
 
@@ -441,7 +1055,48 @@ impl MobileApp {
                     }
                 });
             });
+
+        if actions.add_folder {
+            self.add_folder();
+        }
+        if actions.add_collection {
+            self.add_collection();
+        }
+        if actions.attach {
+            self.attach_file();
+        }
+        if let Some(id) = actions.save_attachment_id {
+            self.save_attachment(&id);
+        }
+        if let Some(id) = actions.detach_id {
+            self.detach(&id);
+        }
+        if actions.save {
+            self.save_draft();
+        }
+        if actions.delete {
+            self.delete_draft();
+        }
+        if let Some(id) = actions.delete_send_id {
+            self.delete_send_item(&id);
+        }
+        if let Some(err) = actions.error {
+            self.error = Some(err);
+        }
     }
+}
+
+#[derive(Default)]
+struct MobileActions {
+    save: bool,
+    delete: bool,
+    add_folder: bool,
+    add_collection: bool,
+    attach: bool,
+    save_attachment_id: Option<String>,
+    detach_id: Option<String>,
+    delete_send_id: Option<String>,
+    error: Option<String>,
 }
 
 impl Drop for MobileApp {
@@ -450,6 +1105,7 @@ impl Drop for MobileApp {
         self.confirm.zeroize();
         self.sync_password.zeroize();
         self.new_password.zeroize();
+        self.send_password.zeroize();
     }
 }
 

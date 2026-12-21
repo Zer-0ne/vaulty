@@ -1,6 +1,6 @@
 [package]
 name = "vaulty"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 license-file = "LICENSE"
@@ -24,9 +24,14 @@ name = "vaulty-gui"
 path = "src/bin/vaulty-gui.rs"
 required-features = ["gui"]
 
+[[bin]]
+name = "vaulty-native"
+path = "src/bin/vaulty-native.rs"
+
 [features]
-default = ["gui"]
+default = ["gui", "fido2"]
 gui = ["dep:eframe", "dep:arboard", "dep:keyring", "dep:png"]
+fido2 = ["dep:ctap-hid-fido2"]
 
 [dependencies]
 aes = "0.8"
@@ -36,7 +41,7 @@ argon2 = "0.5"
 base64 = "0.22"
 cbc = { version = "0.1", features = ["alloc"] }
 clap = { version = "4", features = ["derive", "env"] }
-ctap-hid-fido2 = "3.6"
+ctap-hid-fido2 = { version = "3.6", optional = true }
 data-encoding = "2"
 directories = "6"
 eframe = { version = "0.38", optional = true, default-features = false, features = ["glow", "x11", "default_fonts"] }

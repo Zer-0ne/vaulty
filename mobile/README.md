@@ -3,17 +3,20 @@
 A touch-friendly mobile client that shares the `vaulty` core crate (same
 `vaulty-v1` encrypted vault, Bitwarden/Vaultwarden sync, TOTP, item model).
 
-Current MVP scope:
+Current scope:
 
 - create/unlock a vault (Argon2id + AES-256-GCM)
-- search and browse items; view username/password (toggle), URL, TOTP, notes,
-  custom fields
-- add a login item
+- search and browse items; edit, save, and delete every item kind
+- folders and collections: assign, create, and filter
+- password history: view and restore old passwords
+- custom fields, attachments (attach, save, detach), passkeys (view)
+- Bitwarden Send: list, delete, and create text sends
 - push+pull sync with server URL/email/master password and code-based 2FA
   (TOTP/email/YubiKey/recovery; WebAuthn/Duo use the desktop GUI/CLI)
 
-Not yet in mobile: attachments, Send, passkeys, folders/collections management,
-editing/deleting items, keychain/biometric unlock, WebAuthn/Duo 2FA, QR import.
+Not yet in mobile: OS keychain/biometric unlock, WebAuthn/Duo 2FA, QR import,
+and full camera/QR scanning. Browser passkey assertions are also not part of
+the mobile client.
 
 ## Desktop preview (Linux/macOS/Windows)
 
@@ -44,10 +47,13 @@ cargo apk build --release
 
 `[package.metadata.android]` in `mobile/Cargo.toml` sets package
 `io.vaulty.mobile`, label `Vaulty`, portrait orientation, min SDK 24, target
-SDK 34. The Android build was **not** executed in the Linux development
-environment (no Android SDK/NDK installed); verify on a device/emulator before
-shipping. For a signed release APK/AAB, configure your keystore with
-`cargo-apk`/Gradle as usual; never commit keystores.
+SDK 34.
+
+Local verification on this Linux host (2026-12-21): `cargo apk build` produced
+and signed a debug APK with NDK 27.2 and Android platform 30 installed. The
+debug APK is at `mobile/target/debug/apk/vaulty_mobile.apk`. A release APK/AAB
+still needs your own signing keystore in `[package.metadata.android.signing.release]`;
+never commit a keystore. Verify the APK on a device/emulator before shipping.
 
 ## iOS
 

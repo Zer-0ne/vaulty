@@ -6,11 +6,16 @@
 //! pastes the final redirect URL (or `code|state`) back to Vaulty.
 
 use crate::VaultError;
+#[cfg(any(feature = "fido2", test))]
 use base64::Engine as _;
-use base64::engine::general_purpose::{STANDARD as B64, URL_SAFE_NO_PAD as B64URL};
+#[cfg(feature = "fido2")]
+use base64::engine::general_purpose::STANDARD as B64;
+#[cfg(any(feature = "fido2", test))]
+use base64::engine::general_purpose::URL_SAFE_NO_PAD as B64URL;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 
+#[cfg(feature = "fido2")]
 fn decode_b64url(input: &str) -> Result<Vec<u8>, VaultError> {
     B64URL
         .decode(input.trim().as_bytes())
@@ -40,6 +45,7 @@ pub fn client_data_json(challenge_b64url: &str, origin: &str) -> String {
     .to_string()
 }
 
+#[cfg(any(feature = "fido2", test))]
 fn assertion_response_json(
     credential_id: &[u8],
     auth_data: &[u8],
@@ -60,6 +66,7 @@ fn assertion_response_json(
     .to_string()
 }
 
+#[cfg(feature = "fido2")]
 /// Perform a WebAuthn 2FA assertion with a CTAP2 security key using the
 /// `PublicKeyCredentialRequestOptions` returned by the server, and return the
 /// assertion JSON expected as `twoFactorToken`.
@@ -135,6 +142,15 @@ pub fn webauthn_2fa_assertion(options: &Value, server_url: &str) -> Result<Strin
         &client_data,
     );
     Ok(response)
+}
+
+#[cfg(not(feature = "fido2"))]
+/// Fallback when Vaulty is built without the desktop `fido2` feature
+/// (for example the Android/mobile core).
+pub fn webauthn_2fa_assertion(_options: &Value, _server_url: &str) -> Result<String, VaultError> {
+    Err(VaultError::InvalidInput(
+        "WebAuthn security-key support is not built into this binary".to_string(),
+    ))
 }
 
 fn percent_decode(input: &str) -> String {

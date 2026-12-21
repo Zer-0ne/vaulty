@@ -33,9 +33,9 @@ stored in the repository.
 ## Tag and publish
 
 ```sh
-git tag -a v0.1.0 -m "Vaulty 0.1.0"
+git tag -a v0.2.0 -m "Vaulty 0.2.0"
 git push origin main
-git push origin v0.1.0
+git push origin v0.2.0
 ```
 
 The workflow:
@@ -89,7 +89,7 @@ gpg --verify SHA256SUMS.txt.asc SHA256SUMS.txt
 
 On Windows, compare `Get-FileHash -Algorithm SHA256` for the downloaded files
 against `SHA256SUMS.txt`, and check Authenticode with
-`Get-AuthenticodeSignature .\Vaulty-0.1.0-setup.exe` when signed.
+`Get-AuthenticodeSignature .\Vaulty-0.2.0-setup.exe` when signed.
 
 ## Post-release
 
@@ -97,7 +97,7 @@ against `SHA256SUMS.txt`, and check Authenticode with
   zip/installer on a Windows machine if available.
 - Run `vaulty update` (default repo `Zer-0ne/vaulty`) to confirm it reports
   the new tag.
-- For an unsigned v0.1.0, state clearly in the release notes that Windows
+- For an unsigned v0.2.0, state clearly in the release notes that Windows
   Authenticode and macOS notarization were not applied. Users may see
   SmartScreen or Gatekeeper warnings.
 - Record any untested paths (e.g. Windows runtime, hardware 2FA) in the release
@@ -106,7 +106,7 @@ against `SHA256SUMS.txt`, and check Authenticode with
 ## Rollback
 
 - Delete the GitHub Release/tag if artifacts are wrong:
-  `git tag -d v0.1.0 && git push origin :refs/tags/v0.1.0` (release notes and
+  `git tag -d v0.2.0 && git push origin :refs/tags/v0.2.0` (release notes and
   assets can be removed from the GitHub UI).
 - Never reuse a released tag for different binaries; publish a new patch
   version instead.

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vaulty Autofill</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <strong>Vaulty</strong>
+    <span id="state">Locked</span>
+  </header>
+  <section id="unlock">
+    <label for="vault">Vault path</label>
+    <input id="vault" type="text" spellcheck="false" placeholder="~/.config/vaulty/vault.vaulty">
+    <label for="password">Master password</label>
+    <input id="password" type="password" autocomplete="current-password">
+    <button id="unlockButton" type="button">Unlock</button>
+  </section>
+  <p id="status" class="muted"></p>
+  <section id="items" hidden>
+    <label for="filter">This page</label>
+    <select id="filter"></select>
+    <button id="fillButton" type="button">Fill login</button>
+    <button id="refreshButton" type="button" class="secondary">Refresh</button>
+  </section>
+  <script src="popup.js"></script>
+</body>
+</html>

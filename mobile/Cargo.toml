@@ -1,6 +1,6 @@
 [package]
 name = "vaulty-mobile"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.85"
 license-file = "../LICENSE"
@@ -31,5 +31,5 @@ min_sdk_version = 24
 target_sdk_version = 34
 orientation = "portrait"
 
-[patch.crates-io]
-ctap-hid-fido2 = { path = "../vendor/ctap-hid-fido2" }
+#[patch.crates-io]
+# ctap-hid-fido2 is enabled by the root crate's `fido2` feature on desktop.

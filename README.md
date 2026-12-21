@@ -11,7 +11,7 @@ from a lightweight native app.
 
 ![Vaulty GUI](docs/screenshot.png)
 
-> Status: early release (`0.1.0`). Keep an independent backup of critical
+> Status: early release (`0.2.0`). Keep an independent backup of critical
 > credentials. See [SECURITY.md](SECURITY.md) for the threat model and known
 > limits.
 
@@ -115,11 +115,22 @@ Full command set: `init`, `import`, `list`, `search`, `get`, `add`, `edit`,
 ### Mobile (Rust + egui)
 
 - `mobile/` crate: Android NativeActivity + desktop preview using the shared
-  `vaulty` core. MVP: create/unlock, search, item detail (password/TOTP/notes/
-  custom fields), add login, sync with code-based 2FA.
-- Android build uses `cargo-apk` + Android SDK/NDK (not built in the Linux dev
-  environment); iOS is pending because `eframe` has no official iOS backend.
-  See [mobile/README.md](mobile/README.md).
+  `vaulty` core. Edit/delete all item kinds, folders/collections, password
+  history restore, custom fields, attachments, passkey view, text Send,
+  search, and sync with code-based 2FA.
+- Android debug APK builds with `cargo-apk` (SDK platform 30, NDK 27.2);
+  release APK/AAB needs a signing keystore. iOS is pending because `eframe`
+  has no official iOS backend. See [mobile/README.md](mobile/README.md).
+
+### Browser extension
+
+- `browser-extension/` is a Manifest V3 Chrome/Chromium extension for login
+  autofill. It talks to the `vaulty-native` native messaging host over stdin
+  and stdout. The host keeps the unlocked vault in process memory and never
+  writes the master password to disk.
+- Install with `browser-extension/install-native-host.sh <extension-id>`
+  after loading the unpacked extension. Autofill only; browser passkey
+  assertions are not implemented yet.
 
 ### Platform integration
 
@@ -177,7 +188,7 @@ Build the installer with Inno Setup 6:
 
 ```powershell
 iscc packaging\windows\vaulty.iss
-# output: target\release\installer\Vaulty-0.1.0-setup.exe
+# output: target\release\installer\Vaulty-0.2.0-setup.exe
 ```
 
 See [packaging/windows/README.md](packaging/windows/README.md) for signing
@@ -281,9 +292,11 @@ cargo build --release
 ```
 
 CI runs `audit.yml` on pushes/PRs and `release.yml` on `v*` tags. See
-[CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md) for contributor
-and coding-agent guidelines, and [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
-for the module/data-flow overview.
+[CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
+[CHANGELOG.md](CHANGELOG.md), and [ROADMAP.md](ROADMAP.md) for contribution
+rules, community standards, release history, and planned work. Read
+[AGENTS.md](AGENTS.md) for coding-agent guidelines, and
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module/data-flow overview.
 
 ## Release and signing
 
@@ -292,7 +305,7 @@ a GitHub Release with:
 
 - `vaulty-linux-x86_64.tar.gz`
 - `vaulty-windows-x86_64.zip`
-- `Vaulty-0.1.0-setup.exe` (from Inno Setup)
+- `Vaulty-0.2.0-setup.exe` (from Inno Setup)
 - `vaulty-macos-<arch>.tar.gz` (`Vaulty.app` bundle)
 - `SHA256SUMS.txt` (and `SHA256SUMS.txt.asc` when GPG signing is configured)
 
@@ -310,16 +323,15 @@ process: [docs/RELEASE.md](docs/RELEASE.md).
 
 ## What is not included yet
 
-- Browser extension/autofill and browser passkey assertions.
-- Production mobile apps beyond the Android/preview MVP (iOS pending).
-- iOS mobile app (Android/desktop-preview mobile crate exists; iOS needs a
-  separate UI shell).
-- Full mobile feature parity (attachments, Send, passkeys, editing, biometric/
-  keychain unlock) and real-device Android testing.
-- Auto-install updates are wired in the GUI for GitHub Releases (default
-  repository `Zer-0ne/vaulty`); a published release with the platform assets
-  and `SHA256SUMS.txt` is required, and a live end-to-end update from a real
-  release has not been exercised yet.
+- Browser passkey assertions (WebAuthn sign-in on websites). The extension
+  implements login autofill only; stored passkeys are viewable in desktop/CLI.
+- iOS mobile app (Android debug APK and desktop-preview mobile crate exist;
+  iOS needs a separate UI shell).
+- Mobile OS keychain/biometric unlock, WebAuthn/Duo 2FA, QR import, and real
+  device testing. Android debug APK is built locally; release APK needs a
+  keystore.
+- In-app update from 0.2.0 to a newer release: check works, install path has
+  not been exercised live yet.
 - Legacy Duo Web (pre-OIDC) 2FA.
 - Third-party security audit and reproducible-build verification.
 - Live-tested Bitwarden cloud/Argon2id accounts (live tests used Vaultwarden

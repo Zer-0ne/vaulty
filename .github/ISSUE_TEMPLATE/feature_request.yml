@@ -1,0 +1,51 @@
+name: Feature request
+description: Suggest a new feature or an improvement.
+title: "[Feature]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check ROADMAP.md first. Small, scoped proposals are easiest to review.
+        Do not include secrets or real vault data.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what is missing or awkward today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the behavior you want. Include CLI, GUI, mobile, or browser details if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Desktop GUI
+        - CLI
+        - Sync and protocol
+        - Security and cryptography
+        - Mobile
+        - Browser extension
+        - Packaging and release
+        - Documentation
+        - Other
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I checked ROADMAP.md and existing issues.
+          required: true
+        - label: I can help test or implement this change.
+          required: false

@@ -291,12 +291,32 @@ cargo audit
 cargo build --release
 ```
 
-CI runs `audit.yml` on pushes/PRs and `release.yml` on `v*` tags. See
-[CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
-[CHANGELOG.md](CHANGELOG.md), and [ROADMAP.md](ROADMAP.md) for contribution
-rules, community standards, release history, and planned work. Read
-[AGENTS.md](AGENTS.md) for coding-agent guidelines, and
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the module/data-flow overview.
+CI runs `audit.yml` on pushes/PRs and `release.yml` on `v*` tags.
+
+## Contributing
+
+Contributions are welcome. Good starting points:
+
+- [Good first issues](https://github.com/Zer-0ne/vaulty/labels/good%20first%20issue)
+- [Help wanted](https://github.com/Zer-0ne/vaulty/labels/help%20wanted)
+- [Open issues](https://github.com/Zer-0ne/vaulty/issues)
+- [Discussions](https://github.com/Zer-0ne/vaulty/discussions)
+- [ROADMAP.md](ROADMAP.md) for planned work and known gaps
+
+Quick workflow:
+
+1. Read [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md),
+   and [AGENTS.md](AGENTS.md).
+2. Fork the repository and create a focused branch.
+3. Make the change, add or update tests, and run the checks above.
+4. Open a pull request using the repository PR template. Describe what
+   changed, how you tested it, and any limits that remain.
+5. For security issues, use the private reporting path in
+   [SECURITY.md](SECURITY.md). For setup help, see [SUPPORT.md](SUPPORT.md).
+
+Vaulty is source-available: you may view and contribute to this repository,
+but reuse in another project is not permitted. By contributing, you agree to
+the contribution license in [LICENSE](LICENSE).
 
 ## Release and signing
 

@@ -66,21 +66,24 @@ vault format, or sync code. For AI coding agents, also read
 
 ## Making changes
 
-1. Open an issue or draft PR for larger changes (new item type, protocol
-   behavior, dependency upgrades, UX rework).
-2. Keep the change scoped; avoid drive-by refactors in unrelated files.
-3. Add/update tests for behavior changes:
+1. Pick a scoped issue, preferably one labelled `good first issue` or
+   `help wanted`. Open an issue or draft PR for larger changes (new item type,
+   protocol behavior, dependency upgrades, UX rework).
+2. Use the repository issue forms and pull request template. Never include
+   secrets, vault files, or personal data in issues or PRs.
+3. Keep the change scoped; avoid drive-by refactors in unrelated files.
+4. Add/update tests for behavior changes:
    - vault crypto/format: `src/lib.rs` tests
    - sync/merge/attachments/Send/2FA parsing: `src/sync.rs`,
      `src/two_factor.rs`
    - update/version logic: `src/update.rs`
    - CLI behavior: run the built binary against a temp vault (`VAULTY_VAULT`,
      `VAULTY_MASTER_PASSWORD` in env only)
-4. Update docs when behavior/commands/env vars/limits change: `README.md`,
+5. Update docs when behavior/commands/env vars/limits change: `README.md`,
    `docs/CLI.md`, `docs/ARCHITECTURE.md`, `SECURITY.md`, `docs/RELEASE.md` as
    relevant.
-5. Run the full check list above; CI must be green.
-6. Commit with a clear imperative message (e.g. `Add …`, `Fix …`). Avoid
+6. Run the full check list above; CI must be green.
+7. Commit with a clear imperative message (e.g. `Add …`, `Fix …`). Avoid
    committing generated artifacts, `target/`, vault files, logs, or local
    screenshots unless intentionally updating `docs/`.
 

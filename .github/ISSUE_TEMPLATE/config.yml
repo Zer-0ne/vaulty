@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/Zer-0ne/vaulty/security/advisories/new
+    about: Report security issues privately. Do not open a public issue with exploit details.
+  - name: Questions and ideas
+    url: https://github.com/Zer-0ne/vaulty/discussions
+    about: Ask questions, share setup notes, or discuss ideas before opening an issue.

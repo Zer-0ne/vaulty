@@ -330,8 +330,6 @@ process: [docs/RELEASE.md](docs/RELEASE.md).
 - Mobile OS keychain/biometric unlock, WebAuthn/Duo 2FA, QR import, and real
   device testing. Android debug APK is built locally; release APK needs a
   keystore.
-- In-app update from 0.2.1 to a newer release: check works, install path has
-  not been exercised live yet.
 - Legacy Duo Web (pre-OIDC) 2FA.
 - Third-party security audit and reproducible-build verification.
 - Live-tested Bitwarden cloud/Argon2id accounts (live tests used Vaultwarden

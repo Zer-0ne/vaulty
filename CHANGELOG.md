@@ -12,6 +12,8 @@ semantic versions.
   body limit. Downloads now allow up to 256 MB.
 - Update download user agent now reports the actual package version.
 - Release binaries are stripped, reducing Linux/Windows/macOS archive sizes.
+- Verified live in-app update from 0.1.0 to 0.2.1: downloaded, checksum
+  verified, replaced binaries, and restarted.
 
 ## [0.2.0] - 2026-12-21
 

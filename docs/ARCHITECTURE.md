@@ -198,5 +198,5 @@ iOS is pending because eframe has no official iOS backend. See
 See "What is not included yet" in [README.md](../README.md) and "Known limits"
 in [SECURITY.md](../SECURITY.md). Major gaps: browser passkey assertions, iOS
 mobile app, mobile keychain/biometric and WebAuthn/Duo, legacy Duo Web,
-live end-to-end update from a published release, external security audit,
-code-signing certificate, real macOS/Windows/hardware verification.
+external security audit, code-signing certificate, real macOS/Windows/hardware
+verification.

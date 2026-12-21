@@ -158,9 +158,9 @@ Read `docs/ARCHITECTURE.md` before touching sync/protocol code.
 
 ## Current known gaps (keep docs honest)
 
-Browser extension/autofill + browser passkey assertions, production mobile
-apps beyond the Android/desktop-preview MVP (iOS pending), legacy Duo Web,
-live end-to-end update from a published release, external security audit,
-reproducible builds, code-signing certificate, live
+Browser passkey assertions, production mobile apps beyond the Android/desktop-
+preview MVP (iOS pending), mobile keychain/biometric and WebAuthn/Duo, legacy
+Duo Web, external security audit, reproducible builds, code-signing
+certificate, live
 Bitwarden-cloud/Argon2id tests, Windows runtime verification, real macOS
 hardware/biometric verification.

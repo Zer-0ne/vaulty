@@ -41,7 +41,6 @@ items below are the remaining gaps tracked honestly.
 - GPG-signed checksum files.
 - Third-party security audit.
 - Reproducible-build verification.
-- Live end-to-end in-app update test from an older release to a newer one.
 - Hardware verification for FIDO2 keys, Duo tenants, fingerprint readers,
   Windows Hello, and Touch ID.
 

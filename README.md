@@ -1,13 +1,30 @@
 # Vaulty
 
-Vaulty is an unofficial, AGPL-3.0-only, local-first password vault written
-in Rust. It ships a CLI (`vaulty`) and a native desktop GUI (`vaulty-gui`) that
+[![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-1.85%2B-orange.svg)](https://www.rust-lang.org)
+[![Latest release](https://img.shields.io/github/v/release/Zer-0ne/vaulty?sort=semver)](https://github.com/Zer-0ne/vaulty/releases/latest)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+
+Vaulty is an unofficial, AGPL-3.0-only, local-first **Bitwarden-compatible password
+manager** written in Rust. It ships a CLI (`vaulty`) and a native desktop GUI (`vaulty-gui`) that
 share one encrypted vault file, import/export Bitwarden's unencrypted JSON
 format, and sync (pull + push) with Bitwarden/Vaultwarden servers.
 
 Vaulty is **not affiliated with or endorsed by Bitwarden, Inc.** It implements
 a compatible subset of the Bitwarden protocol so existing accounts can be used
 from a lightweight native app.
+
+## Download
+
+Prebuilt builds are attached to every [release](https://github.com/Zer-0ne/vaulty/releases/latest):
+`Vaulty-<version>-setup.exe` (Windows installer), `vaulty-windows-x86_64.zip`,
+`vaulty-linux-x86_64.tar.gz`, `vaulty-macos-arm64.tar.gz` and `SHA256SUMS.txt`.
+
+From source: `cargo build --release`, or `cargo build --release --no-default-features --bin vaulty`
+for the CLI without GUI dependencies — details in [Quick start](#quick-start-linux).
+
+New here? [`good first issue`](https://github.com/Zer-0ne/vaulty/labels/good%20first%20issue) tasks,
+[ROADMAP.md](ROADMAP.md) and [CONTRIBUTING.md](CONTRIBUTING.md) are the fastest way in.
 
 ![Vaulty GUI](docs/screenshot.png)
 
